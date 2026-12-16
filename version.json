@@ -1,5 +1,5 @@
 {
- "version": "2.8.0",
+ "version": "2.9.0",
  "download": "https://github.com/qazzk113/dots-ad-rotate/archive/refs/heads/main.zip",
- "notes": "修复基准视图被污染时画面跑远；诊断降噪"
+ "notes": "修复GitHub下载包缺图标导致无法加载"
 }

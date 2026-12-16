@@ -202,7 +202,7 @@
   });
   $('dr-diag').addEventListener('click', function () {
     var diag = {
-      version: '2.8.0', nativeMode: nativeMode, angle: angle, tx: tx, ty: ty, userScale: userScale,
+      version: '2.9.0', nativeMode: nativeMode, angle: angle, tx: tx, ty: ty, userScale: userScale,
       drNative: document.documentElement.dataset.drNative || null,
       nativeDiag: null
     };

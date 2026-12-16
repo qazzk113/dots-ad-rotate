@@ -1,5 +1,5 @@
 {
- "version": "2.9.0",
+ "version": "3.0.0",
  "download": "https://github.com/qazzk113/dots-ad-rotate/archive/refs/heads/main.zip",
- "notes": "修复GitHub下载包缺图标导致无法加载"
+ "notes": "新增坐标修正开关，落点偏时切换对比"
 }

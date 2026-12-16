@@ -34,6 +34,7 @@
       if (e.__drCorrected) return;
       var st = state();
       if (!st || st.dragOn || isPristine(st) || !st.rects || !st.rects.length) return;
+      if (st.native && st.correctNative === false) return;
       if (!eventInCanvas(e, st)) return;
       var main = st.rects[0];
       var cx = main.left + main.width / 2, cy = main.top + main.height / 2;

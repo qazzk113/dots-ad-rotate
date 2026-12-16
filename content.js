@@ -17,6 +17,7 @@
     '  <button data-step="15">+15°</button><button data-step="90">+90°</button></div>' +
     '  <div class="dr-row"><button id="dr-drag" class="dr-main">开启旋转拖拽模式</button></div>' +
     '  <div class="dr-row"><button id="dr-mode">原生旋转：开（标注落点准）</button></div>' +
+    '  <div class="dr-row"><button id="dr-correct">坐标修正：开（落点偏就关）</button></div>' +
     '  <div class="dr-row"><button id="dr-fit">看全</button><button id="dr-reset">复位</button><button id="dr-diag">复制诊断信息</button></div>' +
     '  <div class="dr-row"><button id="dr-update">检查更新</button></div>' +
     '  <div class="dr-note">按 F 键开关（或点上面按钮）：左键拖动旋转、右键拖动平移、滚轮放大缩小，Esc 关闭。只动显示、不动标注坐标；原生旋转=页面自己转、标注落点准；关掉则整图 CSS 旋转+坐标修正。</div>' +
@@ -78,7 +79,8 @@
 
   // ---------- 旋转 ----------
   var angle = 0, tx = 0, ty = 0, userScale = 1;
-  var nativeMode = true; // 默认原生旋转：页面自己转，标注落点原生正确
+  var nativeMode = true;
+  var correctNative = true; // 原生模式坐标修正开关，落点偏时可关掉对比 // 默认原生旋转：页面自己转，标注落点原生正确
   var cachedRects = null;
   var correctScript = document.createElement('script');
   correctScript.src = chrome.runtime.getURL('correct.js');
@@ -86,7 +88,7 @@
   correctScript.onload = function () { correctScript.remove(); syncState(); };
   function syncState() {
     document.documentElement.dataset.drState = JSON.stringify({
-      angle: angle, tx: tx, ty: ty, userScale: userScale, native: nativeMode,
+      angle: angle, tx: tx, ty: ty, userScale: userScale, native: nativeMode, correctNative: correctNative,
       dragOn: typeof dragOn !== 'undefined' ? dragOn : false,
       rects: cachedRects ? cachedRects.map(function (r) {
         return { left: r.left, top: r.top, width: r.width, height: r.height };
@@ -195,6 +197,12 @@
   panel.querySelectorAll('[data-step]').forEach(function (btn) {
     btn.addEventListener('click', function () { setAngle(angle + Number(btn.getAttribute('data-step'))); });
   });
+  $('dr-correct').addEventListener('click', function () {
+    correctNative = !correctNative;
+    this.textContent = correctNative ? '坐标修正：开（落点偏就关）' : '坐标修正：关（落点偏就开）';
+    syncState();
+    setStatus('坐标修正已' + (correctNative ? '开' : '关') + '，关 F 后点一下试落点');
+  });
   $('dr-mode').addEventListener('click', function () {
     nativeMode = !nativeMode;
     this.textContent = nativeMode ? '原生旋转：开（标注落点准）' : '原生旋转：关（整图旋转）';
@@ -202,7 +210,7 @@
   });
   $('dr-diag').addEventListener('click', function () {
     var diag = {
-      version: '2.9.0', nativeMode: nativeMode, angle: angle, tx: tx, ty: ty, userScale: userScale,
+      version: '3.0.0', nativeMode: nativeMode, angle: angle, tx: tx, ty: ty, userScale: userScale,
       drNative: document.documentElement.dataset.drNative || null,
       nativeDiag: null
     };

@@ -19,7 +19,7 @@
  },
  "manifest_version": 3,
  "name": "DOTS-AD 点云旋转",
- "version": "2.7.0",
+ "version": "2.8.0",
  "web_accessible_resources": [
   {
    "resources": [

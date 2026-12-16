@@ -259,7 +259,14 @@
       });
       return;
     }
-    if (!origVpt) origVpt = fabricCanvas.viewportTransform.slice();
+    if (!origVpt) {
+      var cand = fabricCanvas.viewportTransform.slice();
+      var cw = fabricCanvas.width || 1172, ch = fabricCanvas.height || 742;
+      if (Math.abs(cand[4]) > cw * 1.5 || Math.abs(cand[5]) > ch * 1.5 || Math.hypot(cand[0], cand[1]) > 2) {
+        cand = [Math.min(Math.hypot(cand[0], cand[1]), 0.5), 0, 0, Math.min(Math.hypot(cand[0], cand[1]), 0.5), 0, 0];
+      }
+      origVpt = cand;
+    }
     hookViewport(fabricCanvas);
     var compose = composeMat(st, fabricCanvas);
     var cur = fabricCanvas.viewportTransform;
@@ -312,7 +319,7 @@
               if (/(lock|disable|forbid|ban)/i.test(k) && v === true) { try { o[k] = false; entry.flippedTo = false; } catch (e) {} }
               else if (/(enable|allow|can|support)/i.test(k) && v === false) { try { o[k] = true; entry.flippedTo = true; } catch (e) {} }
             }
-            if (rotationKeys.length < 60 && !/(inputData|followData|_objects|allFollowObjects)/.test(entry.path)) rotationKeys.push(entry);
+            if (rotationKeys.length < 60 && !/(inputData|followData|_objects|allFollowObjects|allFrameData|allImageInfo)/.test(entry.path)) rotationKeys.push(entry);
           }
         }
         if (k === 'ownerDocument' || k === 'parentNode' || k === 'children') continue;
